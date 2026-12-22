@@ -1,0 +1,12 @@
+TERMUX_PKG_HOMEPAGE="https://nouspiro.space"
+TERMUX_PKG_DESCRIPTION="Library to load and save XISF images"
+TERMUX_PKG_LICENSE="GPL-2.0-or-later"
+TERMUX_PKG_MAINTAINER="3ls-it <3ls-it@pm.me>"
+TERMUX_PKG_VERSION="0.2.15"
+TERMUX_PKG_SRCURL="https://gitea.nouspiro.space/nou/libXISF/archive/v${TERMUX_PKG_VERSION}.tar.gz"
+TERMUX_PKG_SHA256=dfb8dab89dd56ebb6ffbdc9af1c529e88c590038812cfcd54f6d35c601de0d0a
+TERMUX_PKG_AUTO_UPDATE=true
+TERMUX_PKG_DEPENDS="zlib"
+TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
+-DUSE_BUNDLED_ZLIB=OFF
+"
