@@ -1,8 +1,0 @@
---- a/src/OpenFOAM/Make/options
-+++ b/src/OpenFOAM/Make/options
-@@ -26,3 +26,5 @@ ifeq (libo,$(FOAM_LINK_DUMMY_PSTREAM))
- else
-     LIB_LIBS += -L$(FOAM_LIBBIN)/dummy -lPstream
- endif
-+
-+LIB_LIBS += -L@TERMUX_PREFIX@/lib -landroid-execinfo
