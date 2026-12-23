@@ -10,6 +10,10 @@ TERMUX_PKG_DEPENDS="readline"
 
 termux_step_configure() {
 	cd $TERMUX_PKG_BUILDDIR
+	# configure.sh ends by running `make clean`, and with GEN_HOST=0 that
+	# clean deletes gen/strgen.sh, which the build still needs. Keep a copy
+	# and put it back once configure.sh has finished.
+	cp -f $TERMUX_PKG_SRCDIR/gen/strgen.sh $TERMUX_PKG_TMPDIR/strgen.sh
 	# Without NLS_PATH set like this, bc will complain that the
 	# locale files will not be in the right place.
 	#
@@ -22,6 +26,9 @@ termux_step_configure() {
 		$TERMUX_PKG_SRCDIR/configure.sh \
 		--predefined-build-type=GNU --enable-readline \
 		--disable-nls --prefix=$TERMUX_PREFIX
+
+	cp -f $TERMUX_PKG_TMPDIR/strgen.sh $TERMUX_PKG_SRCDIR/gen/strgen.sh
+	chmod 755 $TERMUX_PKG_SRCDIR/gen/strgen.sh
 }
 
 termux_step_make_install() {
